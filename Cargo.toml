@@ -49,7 +49,7 @@ metrics-exporter-prometheus = "0.13"
 opendal = { version = "0.40", features = ["fs", "s3", "azblob", "gcs", "memory"] }
 etcd-client = { version = "0.8", features = ["tls"] }
 redis = { version = "0.24", features = ["tokio-comp", "connection-manager", "scripts"] }
-async-nats = { version = "0.39", features = ["jetstream", "tokio"] }
+async-nats = { version = "0.53", features = ["jetstream", "tokio"] }
 bytes = "1"
 futures = "0.3"
 
