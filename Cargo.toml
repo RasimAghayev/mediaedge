@@ -65,7 +65,7 @@ aws-signature-v4 = "0.1"
 jsonwebtoken = "9"
 rustls = { version = "0.23", features = ["std", "dangerous_configuration", "logging"] }
 ring = "0.17"
-age = "0.10"
+age = "0.13"
 reed-solomon-erasure = "0.3"
 
 # Config & Validation
