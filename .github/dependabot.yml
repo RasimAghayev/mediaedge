@@ -1,20 +1,45 @@
+# GR-13: weekly, Monday, into preview; green → auto-merge (dependabot-automerge.yml), red → manual review.
+# P05: add one block per detected ecosystem; list every manifest directory under `directories`.
+# Security-update PRs are disabled at repo level (they would target main) — alerts are fixed through this flow.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
+    directories: ["/"]
+    target-branch: "preview"
+    schedule: &weekly
       interval: "weekly"
       day: "monday"
-    open-pull-requests-limit: 5
-    labels:
-      - "type:dependencies"
-      - "preview"
+      time: "06:00"
+      timezone: "Asia/Baku"
+    labels: ["dependencies", "area:ci"]
+    commit-message: { prefix: "ci", include: "scope" }
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: "cargo"
+    directories: ["/","/crates/mediaedge-api","/crates/mediaedge-auth","/crates/mediaedge-cache","/crates/mediaedge-config","/crates/mediaedge-core","/crates/mediaedge-edge","/crates/mediaedge-events","/crates/mediaedge-media","/crates/mediaedge-metadata","/crates/mediaedge-observability","/crates/mediaedge-replication","/crates/mediaedge-storage","/services/edge-node","/services/gateway","/services/media-processor","/services/replication-coordinator","/services/storage-node"]
+    target-branch: "preview"
+    schedule: *weekly
+    labels: ["dependencies"]
+    commit-message: { prefix: "build", include: "scope" }
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
   - package-ecosystem: "docker"
-    directory: "/infrastructure/docker"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
-    labels:
-      - "type:dependencies"
-      - "preview"
+    directories: ["/infrastructure/docker"]
+    target-branch: "preview"
+    schedule: *weekly
+    labels: ["dependencies"]
+    commit-message: { prefix: "build", include: "scope" }
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "terraform"
+    directories: ["/infrastructure/terraform/environments/dev"]
+    target-branch: "preview"
+    schedule: *weekly
+    labels: ["dependencies"]
+    commit-message: { prefix: "build", include: "scope" }
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
