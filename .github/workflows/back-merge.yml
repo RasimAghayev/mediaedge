@@ -4,7 +4,7 @@ on:
   push:
     branches: [preview]
   schedule:
-    - cron: "0 10 * * 1"   # Monday, after Dependabot's 06:00 Asia/Baku run
+    - cron: "0 10 * * 1"   # Monday 10:00 UTC (14:00 Asia/Baku), after Dependabot's 06:00 Asia/Baku run
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,7 +30,8 @@ jobs:
           git fetch origin preview test
           n=$(git rev-list --count --no-merges origin/test..origin/preview)
           if [ "$n" -eq 0 ]; then echo "test already contains all preview work"; exit 0; fi
-          if gh pr list --base test --state open --json headRefName -q '.[].headRefName' | grep -q '^sync/back-merge-'; then
+          open=$(gh pr list --base test --state open --json headRefName -q '.[].headRefName')
+          if grep -q '^sync/back-merge-' <<<"$open"; then
             echo "A back-merge PR is already open"; exit 0
           fi
           br="sync/back-merge-$(date -u +%Y%m%d-%H%M)"

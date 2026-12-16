@@ -7,6 +7,7 @@ updates:
   - package-ecosystem: "github-actions"
     directories: ["/"]
     target-branch: "preview"
+    cooldown: { default-days: 7 }
     schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
     labels: ["dependencies", "area:ci"]
     commit-message: { prefix: "ci", include: "scope" }
@@ -16,6 +17,7 @@ updates:
   - package-ecosystem: "cargo"
     directories: ["/","/crates/mediaedge-api","/crates/mediaedge-auth","/crates/mediaedge-cache","/crates/mediaedge-config","/crates/mediaedge-core","/crates/mediaedge-edge","/crates/mediaedge-events","/crates/mediaedge-media","/crates/mediaedge-metadata","/crates/mediaedge-observability","/crates/mediaedge-replication","/crates/mediaedge-storage","/services/edge-node","/services/gateway","/services/media-processor","/services/replication-coordinator","/services/storage-node"]
     target-branch: "preview"
+    cooldown: { default-days: 7 }
     schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
     labels: ["dependencies"]
     commit-message: { prefix: "build", include: "scope" }
@@ -25,6 +27,7 @@ updates:
   - package-ecosystem: "docker"
     directories: ["/infrastructure/docker"]
     target-branch: "preview"
+    cooldown: { default-days: 7 }
     schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
     labels: ["dependencies"]
     commit-message: { prefix: "build", include: "scope" }
@@ -34,6 +37,7 @@ updates:
   - package-ecosystem: "docker-compose"
     directories: ["/infrastructure/docker/compose"]
     target-branch: "preview"
+    cooldown: { default-days: 7 }
     schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
     labels: ["dependencies"]
     commit-message: { prefix: "build", include: "scope" }
@@ -43,6 +47,7 @@ updates:
   - package-ecosystem: "terraform"
     directories: ["/infrastructure/terraform/environments/dev"]
     target-branch: "preview"
+    cooldown: { default-days: 7 }
     schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
     labels: ["dependencies"]
     commit-message: { prefix: "build", include: "scope" }
