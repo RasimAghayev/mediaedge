@@ -15,7 +15,8 @@ updates:
       actions:
         patterns: ["*"]
   - package-ecosystem: "cargo"
-    directories: ["/","/crates/mediaedge-api","/crates/mediaedge-auth","/crates/mediaedge-cache","/crates/mediaedge-config","/crates/mediaedge-core","/crates/mediaedge-edge","/crates/mediaedge-events","/crates/mediaedge-media","/crates/mediaedge-metadata","/crates/mediaedge-observability","/crates/mediaedge-replication","/crates/mediaedge-storage","/services/edge-node","/services/gateway","/services/media-processor","/services/replication-coordinator","/services/storage-node"]
+    # Workspace root only: the root Cargo.toml [workspace] covers every member crate and service.
+    directories: ["/"]
     target-branch: "preview"
     cooldown: { default-days: 7 }
     schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
