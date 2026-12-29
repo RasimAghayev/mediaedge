@@ -1,22 +1,27 @@
 {
-  "extends": ["config:recommended"],
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "baseBranchPatterns": [
+    "preview"
+  ],
+  "timezone": "UTC",
+  "schedule": [
+    "before 7am on monday"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "dependencyDashboard": true,
   "packageRules": [
     {
-      "matchPackagePatterns": ["*"],
-      "updateTypes": ["minor", "patch"],
-      "automerge": true,
-      "automergeType": "pr"
-    },
-    {
-      "matchPackagePatterns": ["*"],
-      "updateTypes": ["major"],
-      "automerge": false
+      "description": "Dependabot owns these ecosystems (one update bot per ecosystem)",
+      "matchManagers": [
+        "dockerfile",
+        "github-actions"
+      ],
+      "enabled": false
     }
-  ],
-  "repositories": {
-    "RasimAghayev/mediaedge": {
-      "branchPrefix": "preview/",
-      "labels": ["type:dependencies", "preview"]
-    }
-  }
+  ]
 }
